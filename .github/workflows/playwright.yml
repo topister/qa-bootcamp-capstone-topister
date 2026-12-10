@@ -2,36 +2,35 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'week4-*' ]
   pull_request:
     branches: [ main ]
 
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        
-        steps:
-            - uses: actions/checkout@v6
-            - uses: actions/setup-node@v6
-              with:
-                node-version: 'lts/*'
+  test:
+    runs-on: ubuntu-24.04
 
-            - name: Install dependencies
-              run: npm ci
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 'lts/*'
 
-            - name: Install Playwright Chromium and system dependencies
-              run: npx playwright install --with-deps chromium
+      - name: Install dependencies
+        run: npm ci
 
-            - name: Run Playwright tests and generate HTML report
-              run: npx playwright test --reporter=html
-              env:
-                TOOLSHOP_URL: ${{ vars.TOOLSHOP_URL || 'https://practicesoftwaretesting.com' }}
-                TOOLSHOP_API_URL: ${{ vars.TOOLSHOP_API_URL || 'https://api.practicesoftwaretesting.com' }}
+      - name: Install Playwright Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
 
-      
-            - uses: actions/upload-artifact@v5
-              if: ${{ !cancelled() }}
-              with:
-                name: playwright-report
-                path: playwright-report/
-                retention-days: 7
+      - name: Run Playwright tests and generate HTML report
+        run: npx playwright test --reporter=html
+        env:
+          TOOLSHOP_URL: ${{ vars.TOOLSHOP_URL || 'https://practicesoftwaretesting.com' }}
+          TOOLSHOP_API_URL: ${{ vars.TOOLSHOP_API_URL || 'https://api.practicesoftwaretesting.com' }}
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
