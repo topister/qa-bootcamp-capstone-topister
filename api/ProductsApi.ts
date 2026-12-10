@@ -23,7 +23,7 @@ export class ProductsApi {
   constructor(request: APIRequestContext) {
     this.request = request;
     // Read API base URL from .env with fallback to the live Toolshop API
-    this.baseUrl = process.env.TOOLSHOP_API_URL ?? 'https://practicesoftwaretesting.com';
+    this.baseUrl = process.env.TOOLSHOP_API_URL ?? 'https://api.practicesoftwaretesting.com';
   }
 
   // Fetch the live category tree so tests never hard-code category ULIDs
