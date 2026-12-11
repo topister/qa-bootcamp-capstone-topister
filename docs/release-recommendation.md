@@ -29,4 +29,4 @@
 
 ## 4. What would change my mind
 * **Upgrade to unconditional ship -** Confirming that the live site matches the Release 2.4 candidate build, plus running a quick check confirming special characters (`"%&`) do not break the search page (`TC-12`) and API responses stay `<= 2,000 ms` (`TC-14`).
-* **Downgrade to hold:** Discovering that special-character search inputs throw HTTP `500` errors or render a blank page, finding a mismatch between the live site and Release 2.4 code, or observing UI-vs-API result drift (`TC-15`).
+* **Downgrade to hold -** Discovering that special-character search inputs throw HTTP `500` errors or render a blank page, finding a mismatch between the live site and Release 2.4 code, or observing UI-vs-API result drift (`TC-15`).
